@@ -68,19 +68,22 @@ export default async function HomePage() {
       id: '1',
       judul: 'Rapat Musyawarah Desa: Perencanaan Pembangunan Jangka Menengah',
       isi: 'Menentukan arah kebijakan desa untuk 5 tahun ke depan dengan partisipasi aktif seluruh elemen warga.',
-      tanggal_publish: '2023-10-15T08:00:00.000Z'
+      tanggal_publish: '2023-10-15T08:00:00.000Z',
+      gambar: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=300&q=80'
     },
     {
       id: '2',
       judul: 'Peluncuran Portal Digital Pagongan Mandiri',
       isi: 'Layanan administrasi mandiri online kependudukan resmi desa diluncurkan guna mempermudah akses warga.',
-      tanggal_publish: '2023-10-12T08:00:00.000Z'
+      tanggal_publish: '2023-10-12T08:00:00.000Z',
+      gambar: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=300&q=80'
     },
     {
       id: '3',
       judul: 'Kerja Bakti Massal: Persiapan Musim Hujan',
       isi: 'Gotong royong bersihkan saluran pembuangan air dan pangkas pohon rawan tumbang di sepanjang jalan desa.',
-      tanggal_publish: '2023-10-08T08:00:00.000Z'
+      tanggal_publish: '2023-10-08T08:00:00.000Z',
+      gambar: 'https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=300&q=80'
     }
   ]
   const displayNews = newsList.length > 0 ? newsList : defaultNews
@@ -486,11 +489,12 @@ export default async function HomePage() {
           {displayNews.map((berita, index) => (
             <div 
               key={berita.id} 
-              className={`py-8 flex flex-col md:flex-row md:items-baseline justify-between gap-4 border-b border-hairline ${
+              className={`py-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-hairline ${
                 index === 0 ? 'pt-0' : ''
               }`}
             >
-              <div className="md:w-36 shrink-0">
+              {/* Tanggal */}
+              <div className="md:w-28 shrink-0">
                 <span className="font-mono text-xs text-muted uppercase">
                   {new Date(berita.tanggal_publish).toLocaleDateString('id-ID', {
                     day: '2-digit',
@@ -499,17 +503,34 @@ export default async function HomePage() {
                   })}
                 </span>
               </div>
-              <div className="flex-grow flex flex-col gap-2 max-w-2xl">
-                <Link href={`/berita/${berita.id}`} className="hover:text-primary transition-colors">
-                  <h3 className="text-base md:text-lg font-bold text-ink leading-snug">
-                    {berita.judul}
-                  </h3>
-                </Link>
-                <p className="text-xs md:text-sm text-muted leading-relaxed line-clamp-2">
-                  {berita.isi}
-                </p>
+              
+              {/* Thumbnail & Informasi Berita */}
+              <div className="flex-grow flex items-center gap-4 md:gap-6 min-w-0">
+                {/* Image wrapper */}
+                <div className="w-20 h-14 md:w-28 md:h-18 shrink-0 relative bg-surface-alt border border-hairline rounded-[4px] overflow-hidden">
+                  <Image
+                    src={berita.gambar || 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=300&q=80'}
+                    alt={berita.judul}
+                    fill
+                    sizes="112px"
+                    className="object-cover hover:scale-[1.05] transition-transform duration-300"
+                  />
+                </div>
+                
+                <div className="flex-1 min-w-0 flex flex-col gap-1.5">
+                  <Link href={`/berita/${berita.id}`} className="hover:text-primary transition-colors block">
+                    <h3 className="text-sm md:text-base font-bold text-ink leading-snug truncate md:line-clamp-2 md:whitespace-normal">
+                      {berita.judul}
+                    </h3>
+                  </Link>
+                  <p className="text-xs text-muted leading-relaxed line-clamp-1 md:line-clamp-2">
+                    {berita.isi}
+                  </p>
+                </div>
               </div>
-              <div className="md:w-28 text-right">
+
+              {/* Tombol Selengkapnya */}
+              <div className="md:w-24 text-right shrink-0">
                 <Link 
                   href={`/berita/${berita.id}`} 
                   className="text-xs font-semibold text-primary hover:text-primary-ink inline-flex items-center gap-0.5"
